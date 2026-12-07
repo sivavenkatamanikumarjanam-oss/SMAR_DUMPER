@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Dumper Booking</title>
+<style>
+:root{--green:#176b45;--green2:#239563;--ink:#17231d;--muted:#66736b;--bg:#f4f7f4;--card:#fff;--line:#dfe8e1}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(120deg,#123d2b,#218456);color:white;padding:22px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:1.35rem;font-weight:800}.brand span{color:#c9f4d9}nav a{color:white;text-decoration:none;margin-left:18px;font-weight:600;font-size:.94rem}
+.hero{max-width:1120px;margin:34px auto;padding:0 20px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:0 0 14px}.hero p{color:#53635a;font-size:1.08rem}
+.hero-panel{background:#183e2e;color:white;border-radius:22px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.truck{font-size:5rem;text-align:center}.hero-panel strong{font-size:1.2rem;text-align:center}
+main{max-width:1120px;margin:auto;padding:0 20px 50px}.section-title{margin:38px 0 16px}.section-title h2{margin:0;font-size:1.7rem}.section-title p{margin:5px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #173d2810}
+.soil-icon{height:90px;border-radius:12px;display:grid;place-items:center;font-size:2.7rem;margin-bottom:12px}
+.card h3{margin:5px 0}.muted{color:var(--muted);font-size:.92rem}.price{font-size:1.25rem;font-weight:800;color:var(--green);margin:9px 0}
+button{border:0;background:var(--green);color:white;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}button:hover{background:#0f5133}
+button.secondary{background:#e6f2ea;color:#155d3b}.compare-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+label{display:block;font-weight:700;font-size:.92rem;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8ce;border-radius:9px;font:inherit;background:white}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.result{background:#eaf5ed;border:1px solid #c8e4d0;padding:16px;border-radius:12px;margin-top:14px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#e9f2eb}
+.note{font-size:.83rem;color:#6d776f;margin-top:12px}
+footer{text-align:center;padding:24px;color:#e7f3e9;background:#173e2d}
+@media(max-width:700px){.hero{grid-template-columns:1fr;margin-top:22px}nav a{margin:0 12px 0 0}.form-grid{grid-template-columns:1fr}.hero-panel{min-height:160px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🚚 <span>SMART</span> DUMPER BOOKING</div>
+  <nav><a href="#soils">Soil types</a><a href="#compare">Compare</a><a href="#booking">Book now</a></nav>
+</header>
+<section class="hero">
+  <div><h1>Right soil.<br>Right dumper.<br>Easy booking.</h1>
+  <p>Explore soil types, compare indicative prices and request a dumper delivery online — all in one place.</p>
+  <a href="#booking"><button>Book a dumper</button></a></div>
+  <div class="hero-panel"><div class="truck">🚛</div><strong>Soil delivery made simple</strong><p style="text-align:center;color:#d7eee0">A student project prototype</p></div>
+</section>
+<main>
+<section id="soils">
+ <div class="section-title"><h2>Explore soil types</h2><p>Select a soil to see its typical use and sample price per dumper load.</p></div>
+ <div class="grid" id="soilCards"></div>
+</section>
+<section id="compare">
+ <div class="section-title"><h2>Compare soil prices</h2><p>Choose two soil types to compare their sample prices and common uses.</p></div>
+ <div class="card">
+  <div class="form-grid"><div><label for="soilA">First soil</label><select id="soilA"></select></div><div><label for="soilB">Second soil</label><select id="soilB"></select></div></div>
+  <button style="margin-top:14px" onclick="compareSoils()">Compare now</button>
+  <div id="compareResult" class="result" aria-live="polite">Choose two soil types and select Compare now.</div>
+ </div>
+</section>
+<section id="booking">
+ <div class="section-title"><h2>Book a dumper</h2><p>Enter your details to create a demo booking request.</p></div>
+ <div class="card">
+  <form id="bookingForm">
+   <div class="form-grid">
+    <div><label for="customer">Customer name</label><input id="customer" required placeholder="Enter your name"></div>
+    <div><label for="phone">Phone number</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number"></div>
+    <div><label for="soilChoice">Soil type</label><select id="soilChoice" required></select></div>
+    <div><label for="capacity">Dumper capacity</label><select id="capacity"><option value="Small dumper (approx. 3 units)">Small dumper (approx. 3 units)</option><option value="Medium dumper (approx. 6 units)">Medium dumper (approx. 6 units)</option><option value="Large dumper (approx. 10 units)">Large dumper (approx. 10 units)</option></select></div>
+    <div><label for="quantity">Number of loads</label><input id="quantity" type="number" min="1" value="1" required></div>
+    <div><label for="date">Preferred delivery date</label><input id="date" type="date" required></div>
+   </div>
+   <label for="address">Delivery address</label><textarea id="address" rows="3" required placeholder="Village / town, landmark and full address"></textarea>
+   <button type="submit" style="margin-top:14px">Create demo booking</button>
+  </form>
+  <div id="bookingResult" class="result" hidden aria-live="polite"></div>
+  <p class="note">Prototype only: this form creates a booking summary in your browser. It does not send data to a server, process payments or confirm a real vehicle.</p>
+ </div>
+</section>
+<section>
+ <div class="section-title"><h2>How it works</h2></div>
+ <div class="grid">
+  <div class="card"><h3>1. Select soil</h3><p class="muted">Review soil images, uses and sample prices.</p></div>
+  <div class="card"><h3>2. Choose dumper</h3><p class="muted">Pick a vehicle size and number of loads.</p></div>
+  <div class="card"><h3>3. Request delivery</h3><p class="muted">Submit contact details, date and address.</p></div>
+ </div>
+</section>
+<p class="note"><strong>Important:</strong> All prices and vehicle capacities shown are illustrative placeholders for an academic prototype. Actual rates, load units, soil quality and delivery charges must be confirmed with local suppliers. Check local rules and permissions before arranging excavation or soil transport.</p>
+</main>
+<footer>SMART DUMPER BOOKING · B.Tech Project Prototype</footer>
+<script>
+const soils=[
+ {name:"Red Soil",price:1500,use:"Filling, landscaping and some crops",desc:"Usually reddish due to iron oxides; drainage varies by texture.",emoji:"🟤",color:"#ead0b4"},
+ {name:"Black Soil",price:1800,use:"Agriculture and landscaping",desc:"Often clay-rich and can retain moisture; properties vary by location.",emoji:"⚫",color:"#d8d5d0"},
+ {name:"Sandy Soil",price:1400,use:"Drainage layers and selected filling work",desc:"Coarse texture with quick drainage and low water retention.",emoji:"🏖️",color:"#f3e2ad"},
+ {name:"Gravel Soil",price:2200,use:"Road base and construction filling",desc:"Contains coarse stones; grading and compaction matter.",emoji:"🪨",color:"#d9dfe1"},
+ {name:"Clay Soil",price:1700,use:"Bricks, pottery and selected landscaping",desc:"Fine particles and high water retention; may shrink or swell.",emoji:"🧱",color:"#d9b7a5"},
+ {name:"Topsoil",price:2000,use:"Gardens, lawns and farming",desc:"Upper soil layer that may contain organic matter and nutrients.",emoji:"🌱",color:"#c9dfc1"},
+ {name:"Murram Soil",price:2300,use:"Road work and site filling",desc:"Weathered material commonly used in selected filling applications.",emoji:"⛰️",color:"#e2c7a8"}
+];
+const money=n=>"₹"+n.toLocaleString("en-IN");
+const cards=document.getElementById("soilCards");
+const selectors=["soilA","soilB","soilChoice"].map(id=>document.getElementById(id));
+soils.forEach((s,i)=>{
+ cards.insertAdjacentHTML("beforeend",`<article class="card"><div class="soil-icon" style="background:${s.color}">${s.emoji}</div><h3>${s.name}</h3><p class="muted">${s.desc}</p><p><strong>Common use:</strong> ${s.use}</p><div class="price">${money(s.price)} <span class="muted">/ sample load</span></div></article>`);
+ selectors.forEach(sel=>sel.add(new Option(s.name,s.name)));
+});
+selectors[1].selectedIndex=1;
+function compareSoils(){
+ const a=soils.find(s=>s.name===selectors[0].value),b=soils.find(s=>s.name===selectors[1].value);
+ const diff=Math.abs(a.price-b.price);
+ document.getElementById("compareResult").innerHTML=`<strong>${a.name}</strong>: ${money(a.price)} per sample load<br><strong>${b.name}</strong>: ${money(b.price)} per sample load<hr><strong>Price difference: ${money(diff)}</strong><br>${a.price===b.price?"Both have the same sample price.":(a.price>b.price?a.name:b.name)+" has the higher sample price."}<br><span class="muted">Prices are examples only; compare soil quality and delivery charges before buying.</span>`;
+}
+document.getElementById("bookingForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const soil=soils.find(s=>s.name===document.getElementById("soilChoice").value);
+ const qty=Number(document.getElementById("quantity").value);
+ const result=document.getElementById("bookingResult");
+ const ref="DMP-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ result.hidden=false;
+ result.innerHTML=`<h3>Demo booking request created</h3><p><strong>Reference:</strong> ${ref}</p><p><strong>Customer:</strong> ${document.getElementById("customer").value}</p><p><strong>Soil:</strong> ${soil.name} · <strong>Sample subtotal:</strong> ${money(soil.price*qty)}</p><p><strong>Dumper:</strong> ${document.getElementById("capacity").value}</p><p><strong>Loads:</strong> ${qty} · <strong>Date:</strong> ${document.getElementById("date").value}</p><p><strong>Address:</strong> ${document.getElementById("address").value}</p><p class="muted">This is a local demo only. No real booking has been sent.</p>`;
+ result.scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script>
+</body></html>
